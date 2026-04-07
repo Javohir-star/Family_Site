@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<title>Оила дарахти</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    color: white;
+}
+
+/* Заголовок */
+h2 {
+    text-align: center;
+    padding: 20px;
+}
+
+/* Главный блок */
+.container {
+    display: flex;
+    gap: 20px;
+    padding: 20px;
+}
+
+/* Левая часть (дерево) */
+.tree {
+    width: 40%;
+}
+
+/* Правая часть (инфо) */
+.info-box {
+    width: 60%;
+    background: rgba(255,255,255,0.1);
+    border-radius: 15px;
+    padding: 20px;
+    backdrop-filter: blur(10px);
+}
+
+/* Карточки */
+.person {
+    background: rgba(255,255,255,0.1);
+    border: 2px solid rgba(255,255,255,0.3);
+    padding: 10px;
+    border-radius: 10px;
+    margin: 5px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.person:hover {
+    transform: scale(1.05);
+}
+
+/* Дети */
+.children {
+    display: none;
+    margin-left: 15px;
+}
+
+/* Анимация */
+.fade {
+    animation: fade 0.3s ease;
+}
+
+@keyframes fade {
+    from {opacity: 0;}
+    to {opacity: 1;}
+}
+</style>
+</head>
+
+<body>
+
+<h2>🌳 Оила дарахти</h2>
+
+<div class="container">
+
+<!-- 🌳 ДЕРЕВО -->
+<div class="tree">
+
+<div class="person" onclick="toggle(this); showInfo('mamad')">
+    Мамадиёрхўжа
+
+    <div class="children">
+
+        <div class="person" onclick="event.stopPropagation(); toggle(this); showInfo('marhabo')">
+            Марҳабо
+            <div class="children">
+                <div class="person" onclick="event.stopPropagation(); showInfo('munis')">Мунисхон</div>
+                <div class="person" onclick="event.stopPropagation(); showInfo('maftuna')">Мафтуна</div>
+                <div class="person" onclick="event.stopPropagation(); showInfo('shoxruh')">Шохрух</div>
+            </div>
+        </div>
+
+        <div class="person" onclick="event.stopPropagation(); toggle(this); showInfo('malohat')">
+            Малоҳат
+            <div class="children">
+                <div class="person">Нозимжон</div>
+                <div class="person">Озоджон</div>
+                <div class="person">Севинч</div>
+                <div class="person">Мухлиса</div>
+            </div>
+        </div>
+
+        <div class="person" onclick="event.stopPropagation(); showInfo('bekzod')">Бекзод</div>
+
+        <div class="person" onclick="event.stopPropagation(); toggle(this); showInfo('shahlo')">
+            Шаҳло
+            <div class="children">
+                <div class="person">Дилшод</div>
+            </div>
+        </div>
+
+        <div class="person" onclick="event.stopPropagation(); toggle(this); showInfo('olim')">
+            Олимжон
+            <div class="children">
+                <div class="person">Дурдона</div>
+                <div class="person">Дилнура</div>
+                <div class="person">Камола</div>
+                <div class="person">Хадича</div>
+            </div>
+        </div>
+
+        <div class="person" onclick="event.stopPropagation(); toggle(this); showInfo('bahodir')">
+            Баҳодир
+            <div class="children">
+                <div class="person">Жавоҳир</div>
+                <div class="person">Исломбек</div>
+                <div class="person">Самия</div>
+            </div>
+        </div>
+
+        <div class="person" onclick="event.stopPropagation(); toggle(this); showInfo('barno')">
+            Барно
+            <div class="children">
+                <div class="person">Исомиддин</div>
+                <div class="person">Азизжон</div>
+                <div class="person">Мухаммад Амин</div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+</div>
+
+<!-- 📄 ИНФОРМАЦИЯ -->
+<div class="info-box" id="info">
+    Бирор инсонни танланг 👆
+</div>
+
+</div>
+
+<script>
+function toggle(el) {
+    let children = el.querySelector(":scope > .children");
+    if (!children) return;
+
+    let isOpen = children.style.display === "block";
+
+    // закрываем соседей
+    let parent = el.parentElement;
+    if (parent) {
+        parent.querySelectorAll(":scope > .person > .children").forEach(c => {
+            c.style.display = "none";
+        });
+    }
+
+    children.style.display = isOpen ? "none" : "block";
+}
+
+// 📄 ИНФО
+function showInfo(key) {
+    let info = document.getElementById("info");
+
+    const data = {
+        mamad: "Мамадиёрхўжа (1954) Бувсора (1956) га уйланган. 2 ўғил, 4 қизи бор.",
+        marhabo: "Марҳабо (1973) Абдуғофирхўжага турмушга чиққан.",
+        munis: "Мунисхон (1994) Дилшодбекхўжага турмушга чиққан. 3 фарзанди бор.",
+        maftuna: "Мафтуна (1995) Улуғбекка турмушга чиққан. Осиё исмли қизи бор.",
+        shoxruh: "Шохрух (1997) Диёрага уйланган. Мухаммадзиё исмли ўғли бор.",
+        malohat: "Малоҳат (1976) Бахруллохўжага турмушга чиққан. 4 фарзанди бор.",
+        bekzod: "Бекзод (1977–1978)",
+        shahlo: "Шаҳло (1979) Азизхўжага турмушга чиққан.",
+        olim: "Олимжон (1981) Маҳлиёга уйланган. 4 қизи бор.",
+        bahodir: "Баҳодир (1983) Зилолага уйланган. 2 ўғли бор.",
+        barno: "Барно (1985) Тулқинга турмушга чиққан. 2 фарзанди бор."
+    };
+
+    info.innerHTML = "<div class='fade'>" + data[key] + "</div>";
+}
+</script>
+
+</body>
+</html>
